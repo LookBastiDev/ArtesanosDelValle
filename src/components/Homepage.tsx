@@ -2,14 +2,16 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
-import { Instagram, Heart, ShoppingCart, Sparkles, Shield } from "lucide-react";
+import { ChevronLeft, ChevronRight, Instagram, Heart, ShoppingCart, Sparkles, Shield } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { products } from "../data/products";
 
-export default function Homepage() {
+interface HomepageProps {
+  onViewProduct: (id: number) => void;
+}
+
+export default function Homepage({ onViewProduct }: HomepageProps) {
   const [heroSlide, setHeroSlide] = useState(0);
-  const navigate = useNavigate();
 
   const heroSlides = [
     {
@@ -19,7 +21,10 @@ export default function Homepage() {
     }
   ];
 
-  const exploradoresProducts = products.slice(0, 4);
+  // Filter products for "Exploradores Creativos" - New and innovative items
+  const exploradoresProducts = products.filter(p => p.new).slice(0, 4);
+  
+  // Filter products for "Garantía y Confianza" - Verified items
   const garantiaProducts = products.filter(p => p.verified).slice(0, 3);
 
   const instagramPosts = [
@@ -47,10 +52,10 @@ export default function Homepage() {
                 {heroSlides[heroSlide].subtitle}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button onClick={() => navigate('/products')} size="lg" className="bg-amber-600 hover:bg-amber-700">
+                <Button onClick={() => exploradoresProducts.length > 0 && onViewProduct(exploradoresProducts[0].id)} size="lg" className="bg-amber-600 hover:bg-amber-700">
                   Explorar Catálogo
                 </Button>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10" onClick={() => navigate('/artesanos')}>
+                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
                   Conocer Artesanos
                 </Button>
               </div>
@@ -74,7 +79,7 @@ export default function Homepage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {exploradoresProducts.map((product) => (
-              <Card key={product.id} className="group cursor-pointer hover:shadow-lg transition-shadow" onClick={() => navigate(`/products/${product.id}`)}>
+              <Card key={product.id} className="group cursor-pointer hover:shadow-lg transition-shadow">
                 <CardContent className="p-0">
                   <div className="relative overflow-hidden aspect-square">
                     <ImageWithFallback
@@ -95,7 +100,7 @@ export default function Homepage() {
                     <p className="text-neutral-500 mb-3">por {product.artisan}</p>
                     <div className="flex items-center justify-between">
                       <span className="text-amber-700">${product.price.toLocaleString('es-CL')}</span>
-                      <Button size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); /* lógica para agregar al carro */ }}>
+                      <Button size="sm" variant="outline" onClick={() => onViewProduct(product.id)}>
                         <ShoppingCart className="w-4 h-4" />
                       </Button>
                     </div>
@@ -120,7 +125,7 @@ export default function Homepage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {garantiaProducts.map((product) => (
-              <Card key={product.id} className="group cursor-pointer hover:shadow-lg transition-shadow" onClick={() => navigate(`/products/${product.id}`)}>
+              <Card key={product.id} className="group cursor-pointer hover:shadow-lg transition-shadow">
                 <CardContent className="p-0">
                   <div className="relative overflow-hidden aspect-square">
                     <ImageWithFallback
@@ -147,7 +152,7 @@ export default function Homepage() {
                     <p className="text-neutral-500 mb-3">por {product.artisan}</p>
                     <div className="flex items-center justify-between">
                       <span className="text-amber-700">${product.price.toLocaleString('es-CL')}</span>
-                      <Button size="sm" variant="outline" onClick={() => navigate(`/products/${product.id}`)}>
+                      <Button size="sm" variant="outline" onClick={() => onViewProduct(product.id)}>
                         Ver Detalles
                       </Button>
                     </div>
@@ -172,7 +177,7 @@ export default function Homepage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {instagramPosts.map((post) => (
-              <div key={post.id} className="group relative cursor-pointer overflow-hidden rounded-lg aspect-square" onClick={() => navigate(`/products/${post.productId}`)}>
+              <div key={post.id} className="group relative cursor-pointer overflow-hidden rounded-lg aspect-square">
                 <ImageWithFallback
                   src={post.image}
                   alt={`Instagram post by ${post.username}`}
@@ -184,7 +189,7 @@ export default function Homepage() {
                     <span>{post.likes}</span>
                   </div>
                   <p className="text-white">{post.username}</p>
-                  <Button size="sm" variant="secondary" onClick={() => navigate(`/products/${post.productId}`)}>
+                  <Button size="sm" variant="secondary" onClick={() => onViewProduct(post.productId)}>
                     Ver Producto
                   </Button>
                 </div>

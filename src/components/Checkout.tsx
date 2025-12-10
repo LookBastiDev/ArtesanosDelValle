@@ -129,7 +129,7 @@ export default function Checkout() {
                     <Store className="w-5 h-5 text-amber-700 mt-1" />
                     <div>
                       <h3 className="text-amber-900 mb-2">Punto de Retiro</h3>
-                      <p className="text-amber-800 mb-1">Valle Artesanal - Tienda Principal</p>
+                      <p className="text-amber-800 mb-1">Artesanías del Valle - Tienda Principal</p>
                       <p className="text-amber-700">Av. Providencia 1234, Santiago</p>
                       <p className="text-amber-700">Lunes a Viernes: 10:00 - 19:00</p>
                     </div>

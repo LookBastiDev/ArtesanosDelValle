@@ -16,9 +16,12 @@ import {
   Share2
 } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { Link } from "react-router-dom";
 
-export default function Traceability() {
+interface TraceabilityProps {
+  onBack: () => void;
+}
+
+export default function Traceability({ onBack }: TraceabilityProps) {
   const product = {
     name: "Jarrón Artesanal Terracota Premium",
     image: "https://images.unsplash.com/photo-1631125915973-e0d155a14e4e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMGNlcmFtaWNzJTIwcHJvZHVjdHN8ZW58MXx8fHwxNzYzNDg4MzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -73,7 +76,7 @@ export default function Traceability() {
       title: "Ingreso a Inventario",
       description: "Producto disponible para venta en la plataforma",
       date: "2025-11-15 14:32:18",
-      location: "Valle Artesanal",
+      location: "Artesanías del Valle",
       blockHash: "0xd4e5f6g7h8i9...",
       status: "completed",
       icon: CheckCircle
@@ -94,7 +97,7 @@ export default function Traceability() {
     authenticityScore: 100,
     verificationMethod: "Blockchain Ethereum",
     certificateNumber: "VLA-2025-001385",
-    issuedBy: "Valle Artesanal",
+    issuedBy: "Artesanías del Valle",
     validUntil: "Permanente"
   };
 
@@ -102,12 +105,10 @@ export default function Traceability() {
     <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back Button */}
-        <Link to="/product/1">
-          <Button variant="ghost" className="mb-6">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Volver al Producto
-          </Button>
-        </Link>
+        <Button onClick={onBack} variant="ghost" className="mb-6">
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Volver al Producto
+        </Button>
 
         {/* Header */}
         <div className="text-center mb-12">

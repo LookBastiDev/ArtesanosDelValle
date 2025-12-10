@@ -21,7 +21,6 @@ import {
   Tag,
   Calendar
 } from "lucide-react";
-import { Link } from "react-router-dom";
 
 export default function SocialManager() {
   const [selectedFilter, setSelectedFilter] = useState<"all" | "pending" | "approved" | "rejected">("all");
@@ -335,11 +334,9 @@ export default function SocialManager() {
 
                     {post.status === "approved" && (
                       <div className="flex gap-2">
-                        <Link to={`/product/${post.productTag}`} className="flex-1">
-                          <Button size="sm" variant="outline" className="w-full">
-                            Ver en Tienda
-                          </Button>
-                        </Link>
+                        <Button size="sm" variant="outline" className="flex-1">
+                          Ver en Tienda
+                        </Button>
                         <Button size="sm" variant="outline" className="flex-1">
                           Compartir
                         </Button>
@@ -432,9 +429,7 @@ export default function SocialManager() {
 
                             {post.status === "approved" && (
                               <div className="flex gap-2">
-                                <Link to={`/product/${post.productTag}`}>
-                                  <Button size="sm" variant="outline">Ver en Tienda</Button>
-                                </Link>
+                                <Button size="sm" variant="outline">Ver en Tienda</Button>
                                 <Button size="sm" variant="outline">Compartir</Button>
                               </div>
                             )}

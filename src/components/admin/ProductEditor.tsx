@@ -21,7 +21,6 @@ import {
   Users,
   Target
 } from "lucide-react";
-import { Link } from "react-router-dom";
 
 export default function ProductEditor() {
   const [selectedArtisan, setSelectedArtisan] = useState("");
@@ -283,11 +282,9 @@ export default function ProductEditor() {
                             </div>
                             <p className="text-amber-800 mb-3">{selectedArtisanData.bio}</p>
                             <div className="flex gap-2">
-                              <Link to={`/profile`}>
-                                <Button size="sm" variant="outline" className="border-amber-600 text-amber-700">
-                                  Ver Perfil Completo
-                                </Button>
-                              </Link>
+                              <Button size="sm" variant="outline" className="border-amber-600 text-amber-700">
+                                Ver Perfil Completo
+                              </Button>
                               <Button size="sm" variant="outline" className="border-amber-600 text-amber-700">
                                 Ver Video del Proceso
                               </Button>

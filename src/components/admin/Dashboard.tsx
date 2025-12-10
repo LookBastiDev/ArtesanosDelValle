@@ -319,7 +319,7 @@ export default function AdminDashboard() {
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                   <span>Gestión de Inventario</span>
-                  <Button size="sm" className="bg-amber-600 hover:bg-amber-700" onClick={() => alert('Navegando a la página de agregar producto...')}>
+                  <Button size="sm" className="bg-amber-600 hover:bg-amber-700">
                     <Package className="w-4 h-4 mr-2" />
                     Agregar Producto
                   </Button>
@@ -427,7 +427,7 @@ export default function AdminDashboard() {
                         <div className="text-amber-700 mb-2">
                           ${order.amount.toLocaleString("es-CL")}
                         </div>
-                        <Button variant="outline" size="sm" onClick={() => alert(`Mostrando detalles para la orden ${order.id}...`)}>Ver Detalles</Button>
+                        <Button variant="outline" size="sm">Ver Detalles</Button>
                       </div>
                     </div>
                   ))}
@@ -504,7 +504,7 @@ export default function AdminDashboard() {
                           <div className="mb-1">Última sincronización:</div>
                           <div>18 Nov 2025, 14:32</div>
                         </div>
-                        <Button size="sm" variant="outline" className="w-full border-green-600 text-green-700 hover:bg-green-600 hover:text-white" onClick={() => alert('Iniciando sincronización con el SII...')}>
+                        <Button size="sm" variant="outline" className="w-full border-green-600 text-green-700 hover:bg-green-600 hover:text-white">
                           <RefreshCw className="w-4 h-4 mr-2" />
                           Sincronizar Ahora
                         </Button>
@@ -571,10 +571,10 @@ export default function AdminDashboard() {
                           sincronizándose directamente con el SII según la normativa chilena vigente.
                         </p>
                         <div className="flex gap-2">
-                          <Button size="sm" variant="outline" className="border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white" onClick={() => alert('Abriendo el módulo de documentos tributarios...')}>
+                          <Button size="sm" variant="outline" className="border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white">
                             Ver Documentos
                           </Button>
-                          <Button size="sm" variant="outline" className="border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white" onClick={() => alert('Abriendo la configuración de emisión de documentos...')}>
+                          <Button size="sm" variant="outline" className="border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white">
                             Configurar Emisión
                           </Button>
                         </div>
