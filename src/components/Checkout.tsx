@@ -6,6 +6,7 @@ import { Label } from "./ui/label";
 import { Badge } from "./ui/badge";
 import { ShoppingCart, Truck, Store, CreditCard, Shield, CheckCircle, ChevronRight, Lock } from "lucide-react";
 import { useState } from "react";
+import { supabase } from '../supabase';
 
 export default function Checkout() {
   const [step, setStep] = useState(1);
@@ -35,6 +36,31 @@ export default function Checkout() {
   const shipping = deliveryMethod === "delivery" ? 5000 : 0;
   const iva = Math.round(subtotal * 0.19); // IVA 19%
   const total = subtotal + shipping;
+  const handlePayment = async () => {
+  try {
+    // 1. Guardar la orden en Supabase
+    const { data, error } = await supabase
+      .from('orders')
+      .insert([
+        {
+          customer_email: "cliente@ejemplo.com", // Puedes sacarlo de un input state
+          total_amount: 118000, // Tu variable 'total'
+          items: cartItems, // Tu variable de items del carrito
+          status: 'paid'
+        }
+      ]);
+
+    if (error) throw error;
+
+    // 2. Mostrar éxito
+    alert("¡Pedido guardado en la base de datos exitosamente!");
+    // Aquí podrías redirigir al Home o mostrar un mensaje bonito
+    
+  } catch (error) {
+    alert("Error al procesar el pedido");
+    console.error(error);
+  }
+};
 
   const renderStepContent = () => {
     switch (step) {
@@ -346,6 +372,7 @@ export default function Checkout() {
               <Button 
                 className="flex-1 bg-green-600 hover:bg-green-700"
                 size="lg"
+                onClick={handlePayment}
               >
                 <Lock className="w-4 h-4 mr-2" />
                 Confirmar y Pagar
